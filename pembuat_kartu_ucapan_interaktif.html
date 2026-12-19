@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembuat Kartu Ucapan Interaktif</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter, Playfair Display, Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <style>
+        /* Variabel tema default (Ungu-Biru Pegunungan) */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #2e1065 0%, #3730a3 55%, #2563eb 100%);
+            --accent-bg: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            --accent-text: #1e1b4b;
+            --frame-border: rgba(251, 191, 36, 0.72);
+            --frame-glow: rgba(251, 191, 36, 0.25);
+            --mountain-far: rgba(30, 27, 75, 0.45);
+            --mountain-near: rgba(15, 23, 42, 0.72);
+            --orb-1: rgba(244, 114, 182, 0.22);
+            --orb-2: rgba(96, 165, 250, 0.22);
+        }
+
+        /* 10 Pilihan Tema Warna Gradasi Harmonis */
+        html[data-theme="purple"] {
+            --bg-gradient: linear-gradient(135deg, #2e1065 0%, #3730a3 55%, #2563eb 100%);
+            --accent-bg: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            --accent-text: #1e1b4b;
+            --frame-border: rgba(251, 191, 36, 0.72);
+            --frame-glow: rgba(251, 191, 36, 0.25);
+            --mountain-far: rgba(30, 27, 75, 0.45);
+            --mountain-near: rgba(15, 23, 42, 0.72);
+            --orb-1: rgba(244, 114, 182, 0.22);
+            --orb-2: rgba(96, 165, 250, 0.22);
+        }
+
+        html[data-theme="pink"] {
+            --bg-gradient: linear-gradient(135deg, #be123c 0%, #ec4899 55%, #fdba74 100%);
+            --accent-bg: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+            --accent-text: #831843;
+            --frame-border: rgba(254, 240, 138, 0.82);
+            --frame-glow: rgba(251, 207, 232, 0.32);
+            --mountain-far: rgba(136, 19, 55, 0.45);
+            --mountain-near: rgba(76, 5, 25, 0.7);
+            --orb-1: rgba(254, 240, 138, 0.25);
+            --orb-2: rgba(255, 255, 255, 0.18);
+        }
+
+        html[data-theme="navy"] {
+            --bg-gradient: linear-gradient(135deg, #071126 0%, #1e3a5f 55%, #ca8a04 100%);
+            --accent-bg: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+            --accent-text: #0f172a;
+            --frame-border: rgba(250, 204, 21, 0.8);
+            --frame-glow: rgba(250, 204, 21, 0.26);
+            --mountain-far: rgba(15, 23, 42, 0.55);
+            --mountain-near: rgba(2, 6, 23, 0.8);
+            --orb-1: rgba(250, 204, 21, 0.2);
+            --orb-2: rgba(56, 189, 248, 0.18);
+        }
+
+        html[data-theme="sunset"] {
+            --bg-gradient: linear-gradient(135deg, #fb7185 0%, #f97316 55%, #581c87 100%);
+            --accent-bg: linear-gradient(135deg, #fed7aa 0%, #fde047 100%);
+            --accent-text: #431407;
+            --frame-border: rgba(254, 215, 170, 0.82);
+            --frame-glow: rgba(251, 146, 60, 0.3);
+            --mountain-far: rgba(124, 45, 18, 0.45);
+            --mountain-near: rgba(59, 7, 100, 0.72);
+            --orb-1: rgba(253, 224, 71, 0.22);
+            --orb-2: rgba(244, 114, 182, 0.22);
+        }
+
+        html[data-theme="aurora"] {
+            --bg-gradient: linear-gradient(135deg, #064e3b 0%, #0d9488 55%, #0e7490 100%);
+            --accent-bg: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+            --accent-text: #064e3b;
+            --frame-border: rgba(110, 231, 183, 0.78);
+            --frame-glow: rgba(45, 212, 191, 0.28);
+            --mountain-far: rgba(6, 78, 59, 0.5);
+            --mountain-near: rgba(4, 47, 46, 0.76);
+            --orb-1: rgba(110, 231, 183, 0.24);
+            --orb-2: rgba(103, 232, 249, 0.22);
+        }
+
+        html[data-theme="sakura"] {
+            --bg-gradient: linear-gradient(135deg, #a78bfa 0%, #f9a8d4 55%, #38bdf8 100%);
+            --accent-bg: linear-gradient(135deg, #fdf4ff 0%, #fbcfe8 100%);
+            --accent-text: #581c87;
+            --frame-border: rgba(253, 244, 255, 0.88);
+            --frame-glow: rgba(249, 168, 212, 0.35);
+            --mountain-far: rgba(109, 40, 217, 0.35);
+            --mountain-near: rgba(76, 29, 149, 0.62);
+            --orb-1: rgba(255, 255, 255, 0.26);
+            --orb-2: rgba(125, 211, 252, 0.25);
+        }
+
+        html[data-theme="tropical"] {
+            --bg-gradient: linear-gradient(135deg, #06b6d4 0%, #0d9488 55%, #1d4ed8 100%);
+            --accent-bg: linear-gradient(135deg, #a5f3fc 0%, #67e8f9 100%);
+            --accent-text: #083344;
+            --frame-border: rgba(165, 243, 252, 0.82);
+            --frame-glow: rgba(34, 211, 238, 0.3);
+            --mountain-far: rgba(14, 116, 144, 0.45);
+            --mountain-near: rgba(23, 37, 84, 0.72);
+            --orb-1: rgba(165, 243, 252, 0.24);
+            --orb-2: rgba(147, 197, 253, 0.22);
+        }
+
+        html[data-theme="caramel"] {
+            --bg-gradient: linear-gradient(135deg, #d6a27b 0%, #c2785c 55%, #7c2d12 100%);
+            --accent-bg: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+            --accent-text: #451a03;
+            --frame-border: rgba(253, 230, 138, 0.8);
+            --frame-glow: rgba(251, 191, 36, 0.25);
+            --mountain-far: rgba(124, 45, 18, 0.45);
+            --mountain-near: rgba(67, 20, 7, 0.74);
+            --orb-1: rgba(254, 243, 199, 0.22);
+            --orb-2: rgba(251, 146, 60, 0.2);
+        }
+
+        html[data-theme="berry"] {
+            --bg-gradient: linear-gradient(135deg, #4a044e 0%, #a21caf 55%, #1e1b4b 100%);
+            --accent-bg: linear-gradient(135deg, #f5d0fe 0%, #e879f9 100%);
+            --accent-text: #4a044e;
+            --frame-border: rgba(245, 208, 254, 0.8);
+            --frame-glow: rgba(232, 121, 249, 0.3);
+            --mountain-far: rgba(112, 26, 117, 0.45);
+            --mountain-near: rgba(30, 27, 75, 0.78);
+            --orb-1: rgba(240, 171, 252, 0.24);
+            --orb-2: rgba(129, 140, 248, 0.22);
+        }
+
+        html[data-theme="matcha"] {
+            --bg-gradient: linear-gradient(135deg, #4d7c5f 0%, #6ee7b7 55%, #0f766e 100%);
+            --accent-bg: linear-gradient(135deg, #ecfccb 0%, #bef264 100%);
+            --accent-text: #14532d;
+            --frame-border: rgba(236, 252, 203, 0.82);
+            --frame-glow: rgba(163, 230, 53, 0.26);
+            --mountain-far: rgba(20, 83, 45, 0.42);
+            --mountain-near: rgba(19, 78, 74, 0.72);
+            --orb-1: rgba(236, 252, 203, 0.25);
+            --orb-2: rgba(153, 246, 228, 0.22);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.6s ease;
+        }
+
+        /* Gaya huruf kartu yang dapat dipilih */
+        .card-font-modern {
+            font-family: 'Inter', sans-serif;
+        }
+        .card-font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .card-font-handwriting {
+            font-family: 'Caveat', cursive;
+            letter-spacing: 0.01em;
+        }
+
+        .font-serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Latar belakang pegunungan & lingkaran ambien */
+        .scenic-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(64px);
+            animation: floatOrb 12s ease-in-out infinite;
+        }
+
+        .ambient-orb-1 {
+            width: 340px;
+            height: 340px;
+            top: -70px;
+            left: -80px;
+            background: var(--orb-1);
+        }
+
+        .ambient-orb-2 {
+            width: 380px;
+            height: 380px;
+            bottom: 8%;
+            right: -90px;
+            background: var(--orb-2);
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(18px, -22px) scale(1.06); }
+        }
+
+        .mountain-layer {
+            position: absolute;
+            left: -4%;
+            right: -4%;
+            bottom: 0;
+            width: 108%;
+            height: auto;
+        }
+
+        /* Kartu kaca semi-transparan */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.44);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 24px 60px rgba(2, 6, 23, 0.38);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.56);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 22px 54px rgba(2, 6, 23, 0.42);
+        }
+
+        .gold-frame {
+            border: 2px solid var(--frame-border);
+            box-shadow:
+                0 0 0 5px rgba(255, 255, 255, 0.06),
+                0 0 36px var(--frame-glow),
+                0 24px 60px rgba(2, 6, 23, 0.45);
+        }
+
+        .theme-accent-btn {
+            background: var(--accent-bg);
+            color: var(--accent-text);
+        }
+
+        /* Amplop interaktif */
+        .envelope-wrapper {
+            perspective: 1100px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .envelope-card {
+            position: relative;
+            width: min(350px, 88vw);
+            height: 224px;
+            margin: 0 auto;
+            border-radius: 22px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.1) 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.34);
+            box-shadow: 0 22px 48px rgba(2, 6, 23, 0.42);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .envelope-wrapper:hover .envelope-card {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 58px rgba(2, 6, 23, 0.5);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 122px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.14) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 3;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(175deg);
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.35) 100%);
+            clip-path: polygon(0 28%, 50% 66%, 100% 28%, 100% 100%, 0 100%);
+            border-radius: 22px;
+            z-index: 2;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            left: 50%;
+            top: 96px;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .envelope-open .envelope-seal {
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+        }
+
+        /* Konfeti jatuh */
+        .confetti-piece {
+            position: fixed;
+            top: -18px;
+            z-index: 35;
+            pointer-events: none;
+            border-radius: 3px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translate3d(0, -10px, 0) rotate(0deg);
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animasi hati melayang */
+        .floating-heart {
+            position: fixed;
+            bottom: -36px;
+            z-index: 20;
+            pointer-events: none;
+            animation: floatHeartUp var(--dur, 6s) ease-in forwards;
+        }
+
+        @keyframes floatHeartUp {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.75);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            80% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translate3d(var(--sway, 24px), -108vh, 0) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* Kursor mengetik */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.05em;
+            background-color: #fde047;
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Scrollbar halus pada kotak pesan */
+        .message-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .message-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 999px;
+        }
+        .message-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Latar Belakang Gradasi, Lingkaran Ambien & Siluet Pegunungan -->
+    <div class="scenic-bg" aria-hidden="true">
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+
+        <!-- Pegunungan lapis jauh -->
+        <svg class="mountain-layer" viewBox="0 0 1440 360" fill="none" preserveAspectRatio="none">
+            <path d="M0 240L210 130L420 220L690 85L960 205L1210 110L1440 190V360H0V240Z" fill="var(--mountain-far)" />
+        </svg>
+
+        <!-- Pegunungan lapis depan -->
+        <svg class="mountain-layer" viewBox="0 0 1440 300" fill="none" preserveAspectRatio="none">
+            <path d="M0 215L280 120L520 210L820 95L1120 195L1330 135L1440 175V300H0V215Z" fill="var(--mountain-near)" />
+        </svg>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+        <div id="toastText" class="px-4 py-2.5 rounded-full bg-slate-900/90 text-white text-xs sm:text-sm font-medium border border-white/20 shadow-xl backdrop-blur-md">
+            Pesan notifikasi
+        </div>
+    </div>
+
+    <!-- ==================== MODE EDITOR ==================== -->
+    <main id="editorView" class="relative z-10 min-h-screen py-6 px-4 sm:py-10 sm:px-6">
+        <div class="max-w-3xl mx-auto glass-panel rounded-3xl p-5 sm:p-8">
+            <!-- Header Editor -->
+            <div class="text-center mb-6 sm:mb-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-medium mb-3">
+                    <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                    <span>Pembuat Kartu Ucapan Interaktif</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Buat Kartu Ucapan Spesial</h1>
+                <p class="text-sm text-white/70 mt-1.5">Sesuaikan isi pesan, pilih tema &amp; gaya huruf, lalu bagikan tautan ke WhatsApp atau media sosial.</p>
+                <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+                    <span id="draftStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                        <span>Draf tersimpan otomatis</span>
+                    </span>
+                    <button type="button" onclick="resetDraftToDefault()" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/85 hover:text-white transition">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Reset Draf</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Input -->
+            <form id="cardForm" class="space-y-5" onsubmit="event.preventDefault(); startPreview();">
+                <!-- Pilihan Tema (10 Gradasi Harmonis) -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-white/80 mb-2.5">Pilih Tema Warna Gradasi (10 Pilihan)</label>
+                    <div id="themeGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                        <!-- Diisi otomatis oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Pilihan Gaya Huruf Kartu -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-white/80 mb-2">Gaya Huruf Kartu</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" onclick="selectFontStyle('modern')" data-font-btn="modern" class="font-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white/15 text-left transition">
+                            <div>
+                                <div class="text-xs font-semibold text-white">Modern Bersih</div>
+                                <div class="text-[11px] text-white/60">Jelas &amp; mudah dibaca</div>
+                            </div>
+                            <span class="text-base font-semibold text-amber-200" style="font-family:'Inter',sans-serif;">Aa</span>
+                        </button>
+                        <button type="button" onclick="selectFontStyle('serif')" data-font-btn="serif" class="font-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-left transition">
+                            <div>
+                                <div class="text-xs font-semibold text-white">Elegan Serif</div>
+                                <div class="text-[11px] text-white/60">Klasik &amp; berwibawa</div>
+                            </div>
+                            <span class="text-lg font-semibold text-amber-200" style="font-family:'Playfair Display',serif;">Aa</span>
+                        </button>
+                        <button type="button" onclick="selectFontStyle('handwriting')" data-font-btn="handwriting" class="font-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-left transition">
+                            <div>
+                                <div class="text-xs font-semibold text-white">Tulisan Tangan</div>
+                                <div class="text-[11px] text-white/60">Hangat &amp; personal</div>
+                            </div>
+                            <span class="text-xl font-bold text-amber-200" style="font-family:'Caveat',cursive;">Aa</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pilihan Logo / Stiker Pesan Panjang -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-white/80">Logo / Stiker di Halaman Pesan</label>
+                        <button type="button" id="removeCustomLogoBtn" onclick="removeCustomLogo()" class="hidden text-xs text-rose-300 hover:text-rose-200 underline">
+                            Hapus gambar unggahan
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 mb-3">
+                        <button type="button" onclick="selectLogoPreset('panda')" data-logo-btn="panda" class="logo-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-amber-300 bg-white/15 hover:bg-white/20 transition" title="Panda Menggemaskan">
+                            <span class="text-2xl leading-none">🐼</span>
+                            <span class="text-[10px] mt-1 text-white/80">Panda</span>
+                        </button>
+                        <button type="button" onclick="selectLogoPreset('flower')" data-logo-btn="flower" class="logo-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 transition" title="Bunga">
+                            <span class="text-2xl leading-none">💐</span>
+                            <span class="text-[10px] mt-1 text-white/80">Bunga</span>
+                        </button>
+                        <button type="button" onclick="selectLogoPreset('heart')" data-logo-btn="heart" class="logo-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 transition" title="Hati">
+                            <span class="text-2xl leading-none">💖</span>
+                            <span class="text-[10px] mt-1 text-white/80">Hati</span>
+                        </button>
+                        <button type="button" onclick="selectLogoPreset('star')" data-logo-btn="star" class="logo-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 transition" title="Bintang">
+                            <span class="text-2xl leading-none">🌟</span>
+                            <span class="text-[10px] mt-1 text-white/80">Bintang</span>
+                        </button>
+                        <button type="button" onclick="selectLogoPreset('apple')" data-logo-btn="apple" class="logo-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 transition" title="Apel">
+                            <span class="text-2xl leading-none">🍎</span>
+                            <span class="text-[10px] mt-1 text-white/80">Apel</span>
+                        </button>
+                        <button type="button" onclick="selectLogoPreset('grad')" data-logo-btn="grad" class="logo-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 transition" title="Topi Wisuda">
+                            <span class="text-2xl leading-none">🎓</span>
+                            <span class="text-[10px] mt-1 text-white/80">Wisuda</span>
+                        </button>
+                        <button type="button" onclick="selectLogoPreset('none')" data-logo-btn="none" class="logo-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 transition" title="Tanpa Logo">
+                            <span class="text-lg leading-none font-semibold text-white/70">—</span>
+                            <span class="text-[10px] mt-1 text-white/80">Polos</span>
+                        </button>
+                        <label for="customLogoInput" data-logo-btn="custom" class="logo-btn cursor-pointer flex flex-col items-center justify-center p-2.5 rounded-xl border border-dashed border-white/30 bg-white/5 hover:bg-white/15 transition" title="Unggah Gambar Sendiri">
+                            <i data-lucide="image-plus" class="w-5 h-5 text-amber-300"></i>
+                            <span class="text-[10px] mt-1 text-amber-200 font-medium">Unggah</span>
+                        </label>
+                    </div>
+                    <input id="customLogoInput" type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)">
+
+                    <!-- Pratinjau Logo Kustom Terkompresi -->
+                    <div id="customLogoPreviewWrap" class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-white/10 border border-white/15">
+                        <img id="customLogoPreviewImg" src="" alt="Pratinjau Logo Kustom" class="w-12 h-12 rounded-xl object-cover border border-white/25 bg-white/10">
+                        <div class="text-xs text-white/80">
+                            <div class="font-medium text-amber-200">Gambar kustom aktif (dikompresi otomatis)</div>
+                            <div class="text-[11px] text-white/60">Dioptimalkan agar ukuran tautan tetap ringkas.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opsi Musik Latar Web Audio API -->
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/15">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center text-amber-200">
+                            <i data-lucide="music" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-medium text-white">Musik Latar Lembut (Web Audio)</div>
+                            <div class="text-[11px] text-white/65">Melodi chime lembut saat amplop dibuka; penerima bisa mute/unmute kapan saja.</div>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input id="musicToggle" type="checkbox" checked onchange="scheduleDraftSave()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-white/20 rounded-full peer peer-checked:bg-amber-400 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                    </label>
+                </div>
+
+                <!-- Kustomisasi Teks Amplop & Tanggal -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="envLabel" class="block text-xs font-medium text-white/80 mb-1.5">Label Kecil di Amplop</label>
+                        <input id="envLabel" type="text" maxlength="40" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Contoh: Untuk Guruku"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                    </div>
+                    <div>
+                        <label for="eventDate" class="block text-xs font-medium text-white/80 mb-1.5">Tanggal / Keterangan Singkat</label>
+                        <input id="eventDate" type="text" maxlength="45" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Contoh: 25 NOVEMBER 2026"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                    </div>
+                </div>
+
+                <!-- Teks Utama Amplop & Pengirim -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="envText" class="block text-xs font-medium text-white/80 mb-1.5">Teks Utama Amplop</label>
+                        <input id="envText" type="text" maxlength="60" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Contoh: Teruntuk Guruku 🤗"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                    </div>
+                    <div>
+                        <label for="envSender" class="block text-xs font-medium text-white/80 mb-1.5">Teks Pengirim di Amplop</label>
+                        <input id="envSender" type="text" maxlength="60" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Contoh: dari murid-muridmu"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                    </div>
+                </div>
+
+                <!-- Judul & Subjudul Kartu Pembuka -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="openingTitle" class="block text-xs font-medium text-white/80 mb-1.5">Judul Kartu Pembuka</label>
+                        <input id="openingTitle" type="text" maxlength="80" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Contoh: Selamat Hari Guru Nasional"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                    </div>
+                    <div>
+                        <label for="openingSubtitle" class="block text-xs font-medium text-white/80 mb-1.5">Subjudul Kartu Pembuka</label>
+                        <input id="openingSubtitle" type="text" maxlength="140" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Ucapan pembuka singkat..."
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                    </div>
+                </div>
+
+                <!-- Judul Halaman Pesan Panjang -->
+                <div>
+                    <label for="messageHeading" class="block text-xs font-medium text-white/80 mb-1.5">Judul Halaman Pesan</label>
+                    <input id="messageHeading" type="text" maxlength="90" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Contoh: Happy Teachers' Day! 🎉"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                </div>
+
+                <!-- Isi Pesan Panjang -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="messageBody" class="block text-xs font-medium text-white/80">Isi Pesan Panjang (Efek Mengetik Otomatis)</label>
+                        <span id="charCount" class="text-[11px] text-white/55">0 karakter</span>
+                    </div>
+                    <textarea id="messageBody" rows="6" oninput="updateCharCount(); scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Tulis pesan hangat dan panjang di sini..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300 leading-relaxed"></textarea>
+                </div>
+
+                <!-- Kustomisasi Teks Penutup -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="closingMain" class="block text-xs font-medium text-white/80 mb-1.5">Teks Penutup Utama</label>
+                        <input id="closingMain" type="text" maxlength="70" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Contoh: Happy Teachers' Day!"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                    </div>
+                    <div>
+                        <label for="closingSub" class="block text-xs font-medium text-white/80 mb-1.5">Sub-Teks Penutup</label>
+                        <input id="closingSub" type="text" maxlength="70" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Contoh: THANK YOU & WE LOVE U ♥"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                    </div>
+                </div>
+
+                <!-- Nomor WhatsApp Tujuan Balasan -->
+                <div>
+                    <label for="waNumber" class="block text-xs font-medium text-white/80 mb-1.5">Nomor WhatsApp Tujuan Balasan (Opsional)</label>
+                    <input id="waNumber" type="tel" oninput="scheduleDraftSave(); updateUrlLengthIndicator();" placeholder="Contoh: 6281234567890 (gunakan kode negara, tanpa + atau spasi)"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-300">
+                    <p class="text-[11px] text-white/55 mt-1">Jika dikosongkan, tombol "Balas" akan membuka WhatsApp agar penerima bisa memilih kontak sendiri.</p>
+                </div>
+
+                <!-- Indikator Panjang Tautan Berbagi (?data=...) -->
+                <div id="urlLengthBox" class="p-3.5 rounded-2xl bg-white/5 border border-white/15 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-medium text-white/85 flex items-center gap-1.5">
+                            <i data-lucide="link-2" class="w-3.5 h-3.5 text-amber-300"></i>
+                            <span>Panjang Tautan Berbagi: <strong id="urlCharCount" class="text-amber-200">0</strong> karakter</span>
+                        </span>
+                        <span id="urlStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                            Ukuran Aman
+                        </span>
+                    </div>
+                    <p id="urlLengthWarning" class="text-[11px] text-white/65 mt-1.5">
+                        Tautan ringkas dan aman dibagikan ke WhatsApp maupun aplikasi chat lainnya.
+                    </p>
+                </div>
+
+                <!-- Tombol Aksi Utama -->
+                <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <button type="submit" class="theme-accent-btn flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-sm shadow-lg hover:brightness-105 active:scale-[0.99] transition">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span>Pratinjau Kartu</span>
+                    </button>
+                    <button type="button" onclick="copyShareLink()" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold text-sm transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Salin Tautan</span>
+                    </button>
+                    <button type="button" onclick="shareToWhatsApp()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-lg transition">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Kirim WA</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- ==================== MODE PENERIMA / PRATINJAU ==================== -->
+    <section id="receiverView" class="hidden relative z-10 min-h-screen flex flex-col justify-between px-4 py-5 sm:px-6 sm:py-7">
+        <!-- Baris Tombol Atas -->
+        <div class="w-full max-w-3xl mx-auto flex items-center justify-between gap-2 z-30">
+            <div>
+                <button id="backToEditorBtn" type="button" onclick="exitPreviewToEditor()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/65 hover:bg-slate-900/85 border border-white/20 text-xs sm:text-sm font-medium text-white backdrop-blur-md transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali ke Editor</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="audioToggleBtn" type="button" onclick="toggleAudioMute()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/65 hover:bg-slate-900/85 border border-white/20 text-xs sm:text-sm font-medium text-white backdrop-blur-md transition" title="Aktifkan atau matikan musik latar">
+                    <i id="audioIcon" data-lucide="volume-2" class="w-4 h-4 text-amber-300"></i>
+                    <span id="audioLabel">Musik Nyala</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Area Tengah Kartu -->
+        <div class="flex-1 flex items-center justify-center my-4">
+            <div class="w-full max-w-xl mx-auto">
+                <!-- Tahap 1: Amplop Interaktif -->
+                <div id="envelopeStage" class="text-center transition-all duration-500">
+                    <div id="envelopeWrapper" class="envelope-wrapper inline-block" onclick="openEnvelope()">
+                        <div id="envelopeCard" class="envelope-card flex flex-col items-center justify-center px-6 text-center">
+                            <div class="envelope-flap"></div>
+                            <div class="envelope-pocket"></div>
+
+                            <!-- Segel amplop di tengah -->
+                            <div class="envelope-seal w-12 h-12 rounded-full theme-accent-btn flex items-center justify-center shadow-lg border-2 border-white/70">
+                                <span class="text-lg">💌</span>
+                            </div>
+
+                            <!-- Isi teks pada amplop -->
+                            <div class="relative z-[1] mt-7">
+                                <p id="displayEnvLabel" class="text-[11px] uppercase tracking-[0.22em] text-amber-200/90 font-semibold mb-1">
+                                    Untuk Guruku
+                                </p>
+                                <h2 id="displayEnvText" class="text-xl sm:text-2xl font-bold text-white drop-shadow">
+                                    Teruntuk Guruku 🤗
+                                </h2>
+                                <p id="displayEnvSender" class="text-xs sm:text-sm text-white/80 mt-1 italic">
+                                    dari murid-muridmu
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="mt-5 text-xs sm:text-sm text-white/80 animate-pulse">
+                        Ketuk amplop untuk membuka kartu ✨
+                    </p>
+                </div>
+
+                <!-- Tahap 2: Kartu Pembuka & Halaman Pesan -->
+                <div id="cardStage" class="hidden w-full">
+                    <!-- Kartu Pembuka Berbingkai Aksen -->
+                    <div id="openingCard" class="hidden w-full max-w-md mx-auto rounded-3xl glass-card gold-frame px-6 py-8 sm:px-8 sm:py-10 text-center">
+                        <div class="flex items-center justify-between text-amber-300 text-xs mb-3">
+                            <span>✦</span>
+                            <span id="displayEventDate" class="uppercase tracking-[0.2em] font-semibold text-amber-200/95">25 NOVEMBER 2026</span>
+                            <span>✦</span>
+                        </div>
+                        <h2 id="displayOpeningTitle" class="font-serif-display text-2xl sm:text-3xl font-bold text-white leading-snug mb-3">
+                            Selamat Hari Guru Nasional
+                        </h2>
+                        <p id="displayOpeningSubtitle" class="text-sm sm:text-base text-white/85 leading-relaxed mb-6">
+                            Terima kasih, Bapak &amp; Ibu Guru, pahlawan tanpa tanda jasa 💙
+                        </p>
+                        <button type="button" onclick="goToMessageStage()" class="theme-accent-btn inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold text-sm shadow-lg hover:brightness-105 active:scale-95 transition">
+                            <span>Baca Pesan Lengkap</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <div class="flex items-center justify-between text-amber-300/80 text-xs mt-5">
+                            <span>★</span>
+                            <span class="text-[11px] text-white/55 tracking-wider uppercase">Kartu Spesial</span>
+                            <span>★</span>
+                        </div>
+                    </div>
+
+                    <!-- Halaman Pesan Utama (Mengetik Otomatis) -->
+                    <div id="messageCard" class="hidden w-full max-w-lg mx-auto rounded-3xl glass-card p-5 sm:p-7">
+                        <!-- Kontrol Kecepatan Ketik & Tampilkan Semua -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10 text-[11px]">
+                            <div class="flex items-center gap-1">
+                                <span class="text-white/60 mr-1">Kecepatan:</span>
+                                <button type="button" onclick="setTypingSpeed('slow')" data-speed-btn="slow" class="speed-btn px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-white/75 transition">Lambat</button>
+                                <button type="button" onclick="setTypingSpeed('normal')" data-speed-btn="normal" class="speed-btn px-2 py-0.5 rounded-md bg-amber-300/25 border border-amber-300/50 text-amber-200 font-medium transition">Normal</button>
+                                <button type="button" onclick="setTypingSpeed('fast')" data-speed-btn="fast" class="speed-btn px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-white/75 transition">Cepat</button>
+                            </div>
+                            <button type="button" id="skipTypingBtn" onclick="skipTypingAnimation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white/90 font-medium transition">
+                                <i data-lucide="fast-forward" class="w-3 h-3 text-amber-300"></i>
+                                <span>Tampilkan Semua</span>
+                            </button>
+                        </div>
+
+                        <!-- Logo / Stiker di bagian atas kartu -->
+                        <div id="messageLogoContainer" class="flex justify-center mb-3">
+                            <!-- Diisi otomatis oleh JS -->
+                        </div>
+
+                        <h3 id="displayMessageHeading" class="text-center text-lg sm:text-xl font-bold text-amber-200 mb-3">
+                            Happy Teachers' Day! 🎉
+                        </h3>
+
+                        <!-- Area teks yang diketik otomatis -->
+                        <div id="messageScrollBox" class="message-scroll max-h-[42vh] sm:max-h-[46vh] overflow-y-auto pr-1 text-sm sm:text-[15px] leading-relaxed text-white/90 whitespace-pre-line mb-4">
+                            <span id="typedText"></span><span id="typingCursor" class="typing-cursor"></span>
+                        </div>
+
+                        <!-- Penutup setelah selesai mengetik -->
+                        <div id="messageFooter" class="opacity-0 translate-y-2 transition-all duration-500 text-center pt-3 border-t border-white/15">
+                            <p id="displayClosingMain" class="font-handwriting text-2xl sm:text-3xl text-pink-300 font-bold">
+                                Happy Teachers' Day!
+                            </p>
+                            <p id="displayClosingSub" class="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/70 mt-1 mb-3.5">
+                                THANK YOU &amp; WE LOVE U ♥
+                            </p>
+
+                            <!-- Pilihan Reaksi Cepat Sebelum Balas -->
+                            <div class="mb-3.5">
+                                <div class="text-[11px] text-white/60 mb-1.5">Pilih reaksi cepat untuk balasan WhatsApp:</div>
+                                <div id="quickReactionGroup" class="flex flex-wrap items-center justify-center gap-1.5">
+                                    <button type="button" onclick="selectQuickReaction('Makasih banget!')" data-reaction="Makasih banget!" class="reaction-btn px-2.5 py-1 rounded-full bg-amber-300/20 border border-amber-300/50 text-amber-200 text-[11px] font-medium transition">
+                                        Makasih banget! 🙏
+                                    </button>
+                                    <button type="button" onclick="selectQuickReaction('Terharu bacanya')" data-reaction="Terharu bacanya" class="reaction-btn px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/80 text-[11px] transition">
+                                        Terharu bacanya 🥺
+                                    </button>
+                                    <button type="button" onclick="selectQuickReaction('Keren banget!')" data-reaction="Keren banget!" class="reaction-btn px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/80 text-[11px] transition">
+                                        Keren banget! ✨
+                                    </button>
+                                    <button type="button" onclick="selectQuickReaction('')" data-reaction="" class="reaction-btn px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/70 text-[11px] transition">
+                                        Tanpa reaksi
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                                <button type="button" onclick="replyViaWhatsApp()" class="theme-accent-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-xs sm:text-sm shadow-lg hover:brightness-105 active:scale-95 transition">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    <span>Balas</span>
+                                </button>
+                                <button type="button" onclick="replayCard()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium text-white transition">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                    <span>Ulangi</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Penerima -->
+        <footer class="w-full max-w-3xl mx-auto text-center text-[11px] sm:text-xs text-white/60 pt-2">
+            <span>Kartu Ucapan Interaktif</span>
+            <span class="mx-1.5">•</span>
+            <a href="index.html" onclick="goToCleanEditor(event)" class="underline hover:text-white transition">Buat Kartu Sendiri</a>
+        </footer>
+    </section>
+
+    <script>
+        // ==================== KONFIGURASI TEMA & DATA DEFAULT ====================
+        const THEMES = [
+            { id: 'purple', name: 'Ungu-Biru Pegunungan', swatch: 'linear-gradient(135deg, #2e1065 0%, #3730a3 55%, #2563eb 100%)', confetti: ['#fde047', '#f472b6', '#60a5fa', '#c084fc', '#34d399'], hearts: ['💖', '💗', '💕', '💝', '🩵', '💜'] },
+            { id: 'pink', name: 'Merah Muda Pastel', swatch: 'linear-gradient(135deg, #be123c 0%, #ec4899 55%, #fdba74 100%)', confetti: ['#fbcfe8', '#fde68a', '#fda4af', '#f9a8d4', '#fff1f2'], hearts: ['💖', '💕', '🌸', '💗', '🩷', '🤍'] },
+            { id: 'navy', name: 'Biru Malam Emas', swatch: 'linear-gradient(135deg, #071126 0%, #1e3a5f 55%, #ca8a04 100%)', confetti: ['#facc15', '#fde047', '#93c5fd', '#fef08a', '#f59e0b'], hearts: ['💛', '✨', '💙', '🌟', '💖', '🤍'] },
+            { id: 'sunset', name: 'Senja Jingga', swatch: 'linear-gradient(135deg, #fb7185 0%, #f97316 55%, #581c87 100%)', confetti: ['#fed7aa', '#fb7185', '#fde047', '#c084fc', '#fdba74'], hearts: ['🧡', '🌅', '💖', '💛', '🩷', '✨'] },
+            { id: 'aurora', name: 'Hijau Aurora', swatch: 'linear-gradient(135deg, #064e3b 0%, #0d9488 55%, #0e7490 100%)', confetti: ['#6ee7b7', '#2dd4bf', '#67e8f9', '#a7f3d0', '#fde047'], hearts: ['💚', '🩵', '✨', '🌿', '💖', '💎'] },
+            { id: 'sakura', name: 'Langit Sakura', swatch: 'linear-gradient(135deg, #a78bfa 0%, #f9a8d4 55%, #38bdf8 100%)', confetti: ['#f9a8d4', '#f5d0fe', '#7dd3fc', '#ddd6fe', '#fbcfe8'], hearts: ['🌸', '🩷', '💜', '🩵', '💖', '✨'] },
+            { id: 'tropical', name: 'Lautan Tropis', swatch: 'linear-gradient(135deg, #06b6d4 0%, #0d9488 55%, #1d4ed8 100%)', confetti: ['#67e8f9', '#5eead4', '#93c5fd', '#fde047', '#38bdf8'], hearts: ['🩵', '💙', '🌊', '💚', '✨', '💖'] },
+            { id: 'caramel', name: 'Krim Karamel', swatch: 'linear-gradient(135deg, #d6a27b 0%, #c2785c 55%, #7c2d12 100%)', confetti: ['#fde68a', '#fdba74', '#fb923c', '#fef3c7', '#f59e0b'], hearts: ['🤎', '🧡', '💛', '✨', '💖', '🍯'] },
+            { id: 'berry', name: 'Midnight Berry', swatch: 'linear-gradient(135deg, #4a044e 0%, #a21caf 55%, #1e1b4b 100%)', confetti: ['#f0abfc', '#e879f9', '#a855f7', '#f9a8d4', '#fde047'], hearts: ['💜', '🩷', '✨', '💖', '🍇', '💫'] },
+            { id: 'matcha', name: 'Matcha Lembut', swatch: 'linear-gradient(135deg, #4d7c5f 0%, #6ee7b7 55%, #0f766e 100%)', confetti: ['#bef264', '#6ee7b7', '#99f6e4', '#ecfccb', '#fde047'], hearts: ['🍵', '💚', '🌿', '💛', '✨', '💖'] }
+        ];
+
+        const DRAFT_STORAGE_KEY = 'kartu_ucapan_draft_v1';
+
+        const DEFAULT_DATA = {
+            theme: 'purple',
+            fontStyle: 'modern',
+            logoType: 'panda',
+            customLogo: '',
+            musicEnabled: true,
+            envLabel: 'Untuk Guruku',
+            eventDate: '25 NOVEMBER 2026',
+            envText: 'Teruntuk Guruku 🤗',
+            envSender: 'dari murid-muridmu',
+            openingTitle: 'Selamat Hari Guru Nasional',
+            openingSubtitle: 'Terima kasih, Bapak & Ibu Guru, pahlawan tanpa tanda jasa 💙',
+            messageHeading: "Happy Teachers' Day! 🎉",
+            messageBody: `Terima kasih telah membimbing, mendidik, dan mengajarkan kami dengan penuh kesabaran dan ketulusan.\n\nKami tahu menjadi seorang guru bukanlah hal yang mudah, tetapi Bapak/Ibu selalu berusaha memberikan yang terbaik untuk kami. Setiap ilmu, nasihat, dan teguran yang diberikan akan menjadi bekal berharga bagi masa depan kami 💖\n\nSemoga Bapak/Ibu selalu diberikan kesehatan, kebahagiaan, kelimpahan rezeki, serta pahala yang terus mengalir atas setiap ilmu yang telah dibagikan. Aamiin. 🤗\n\nSekali lagi, terima kasih untuk segala hal yang telah Bapak/Ibu berikan kepada kami 💙`,
+            closingMain: "Happy Teachers' Day!",
+            closingSub: 'THANK YOU & WE LOVE U ♥',
+            waNumber: ''
+        };
+
+        const SPEED_INTERVALS = {
+            slow: 62,
+            normal: 34,
+            fast: 14
+        };
+
+        let currentTheme = DEFAULT_DATA.theme;
+        let currentFontStyle = DEFAULT_DATA.fontStyle;
+        let currentLogoType = DEFAULT_DATA.logoType;
+        let currentCustomLogo = DEFAULT_DATA.customLogo;
+        let currentTypingSpeed = 'normal';
+        let selectedQuickReaction = 'Makasih banget!';
+        let typingTimer = null;
+        let heartInterval = null;
+        let isPreviewMode = false;
+        let activeCardData = { ...DEFAULT_DATA };
+        let draftSaveTimeout = null;
+
+        // ==================== WEB AUDIO API (MUSIK LATAR LEMBUT) ====================
+        const bgAudio = {
+            ctx: null,
+            timerId: null,
+            stepIndex: 0,
+            isPlaying: false,
+            isMuted: false,
+            // Rangkaian nada pentatonik lembut (C5, E5, G5, A5, G5, E5, D5, E5)
+            notes: [523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 659.25],
+
+            ensureContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) {
+                        this.ctx = new AudioCtx();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+
+            playChime(freq) {
+                if (!this.ctx || this.isMuted || !activeCardData.musicEnabled) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 1.0);
+                } catch (e) {
+                    // Abaikan jika browser membatasi audio
+                }
+            },
+
+            start() {
+                if (!activeCardData.musicEnabled) {
+                    updateAudioButtonUI();
+                    return;
+                }
+                this.ensureContext();
+                this.stopLoopOnly();
+                this.isPlaying = true;
+                this.stepIndex = 0;
+
+                this.playChime(this.notes[this.stepIndex % this.notes.length]);
+                this.stepIndex++;
+
+                this.timerId = setInterval(() => {
+                    if (!this.isPlaying || this.isMuted || !activeCardData.musicEnabled) return;
+                    const freq = this.notes[this.stepIndex % this.notes.length];
+                    this.playChime(freq);
+                    this.stepIndex++;
+                }, 820);
+
+                updateAudioButtonUI();
+            },
+
+            stopLoopOnly() {
+                if (this.timerId) {
+                    clearInterval(this.timerId);
+                    this.timerId = null;
+                }
+            },
+
+            stop() {
+                this.stopLoopOnly();
+                this.isPlaying = false;
+                updateAudioButtonUI();
+            },
+
+            setMuted(muted) {
+                this.isMuted = Boolean(muted);
+                if (!this.isMuted && activeCardData.musicEnabled) {
+                    this.ensureContext();
+                    if (!this.timerId) {
+                        this.start();
+                    }
+                }
+                updateAudioButtonUI();
+            }
+        };
+
+        function toggleAudioMute() {
+            if (!activeCardData.musicEnabled && bgAudio.isMuted) {
+                activeCardData.musicEnabled = true;
+            }
+            bgAudio.setMuted(!bgAudio.isMuted);
+            showToast(bgAudio.isMuted ? 'Musik latar dimatikan' : 'Musik latar dinyalakan');
+        }
+
+        function updateAudioButtonUI() {
+            const btn = document.getElementById('audioToggleBtn');
+            const label = document.getElementById('audioLabel');
+            const icon = document.getElementById('audioIcon');
+            if (!btn || !label || !icon) return;
+
+            if (!activeCardData.musicEnabled) {
+                label.textContent = 'Musik Nonaktif';
+                icon.setAttribute('data-lucide', 'volume-x');
+                btn.classList.add('opacity-70');
+            } else if (bgAudio.isMuted) {
+                label.textContent = 'Musik Mute';
+                icon.setAttribute('data-lucide', 'volume-x');
+                btn.classList.remove('opacity-70');
+            } else {
+                label.textContent = 'Musik Nyala';
+                icon.setAttribute('data-lucide', 'volume-2');
+                btn.classList.remove('opacity-70');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ==================== UTILITAS UI & TOAST ====================
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0', '-translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-3');
+            }, 2600);
+        }
+
+        function updateCharCount() {
+            const ta = document.getElementById('messageBody');
+            const counter = document.getElementById('charCount');
+            if (ta && counter) {
+                counter.textContent = `${ta.value.length} karakter`;
+            }
+        }
+
+        // ==================== TEMA & GAYA HURUF ====================
+        function renderThemeGrid() {
+            const grid = document.getElementById('themeGrid');
+            grid.innerHTML = THEMES.map(t => {
+                const isSelected = t.id === currentTheme;
+                return `
+                    <button type="button" onclick="selectTheme('${t.id}')" data-theme-btn="${t.id}"
+                        class="theme-card-btn group relative flex flex-col items-start p-2 rounded-2xl border transition text-left ${isSelected ? 'border-amber-300 bg-white/15 ring-2 ring-amber-300/40' : 'border-white/15 bg-white/5 hover:bg-white/10'}">
+                        <span class="w-full h-8 rounded-xl mb-1.5 shadow-inner block border border-white/15" style="background: ${t.swatch};"></span>
+                        <span class="text-[11px] font-medium leading-tight text-white/90 line-clamp-2">${t.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectTheme(themeId) {
+            currentTheme = themeId;
+            applyTheme(themeId);
+            document.querySelectorAll('.theme-card-btn').forEach(btn => {
+                const active = btn.getAttribute('data-theme-btn') === themeId;
+                btn.classList.toggle('border-amber-300', active);
+                btn.classList.toggle('bg-white/15', active);
+                btn.classList.toggle('ring-2', active);
+                btn.classList.toggle('ring-amber-300/40', active);
+                btn.classList.toggle('border-white/15', !active);
+                btn.classList.toggle('bg-white/5', !active);
+            });
+            scheduleDraftSave();
+            updateUrlLengthIndicator();
+        }
+
+        function selectFontStyle(fontId) {
+            const validFonts = ['modern', 'serif', 'handwriting'];
+            currentFontStyle = validFonts.includes(fontId) ? fontId : 'modern';
+            document.querySelectorAll('.font-btn').forEach(btn => {
+                const active = btn.getAttribute('data-font-btn') === currentFontStyle;
+                btn.classList.toggle('border-amber-300', active);
+                btn.classList.toggle('bg-white/15', active);
+                btn.classList.toggle('border-white/15', !active);
+                btn.classList.toggle('bg-white/5', !active);
+            });
+            applyCardFontStyle(currentFontStyle);
+            scheduleDraftSave();
+            updateUrlLengthIndicator();
+        }
+
+        function applyCardFontStyle(fontId) {
+            const targets = [
+                document.getElementById('openingCard'),
+                document.getElementById('messageCard')
+            ];
+            const fontClasses = ['card-font-modern', 'card-font-serif', 'card-font-handwriting'];
+            const clsToApply = `card-font-${['modern', 'serif', 'handwriting'].includes(fontId) ? fontId : 'modern'}`;
+            targets.forEach(el => {
+                if (!el) return;
+                el.classList.remove(...fontClasses);
+                el.classList.add(clsToApply);
+            });
+        }
+
+        function applyTheme(themeId) {
+            const valid = THEMES.some(t => t.id === themeId) ? themeId : 'purple';
+            document.documentElement.setAttribute('data-theme', valid);
+        }
+
+        function getActiveThemeObj() {
+            return THEMES.find(t => t.id === currentTheme) || THEMES[0];
+        }
+
+        // ==================== LOGO / STIKER KUSTOM & KOMPRESI CANVAS ====================
+        function selectLogoPreset(type) {
+            currentLogoType = type;
+            if (type !== 'custom') {
+                currentCustomLogo = '';
+                document.getElementById('customLogoPreviewWrap').classList.add('hidden');
+                document.getElementById('removeCustomLogoBtn').classList.add('hidden');
+                document.getElementById('customLogoInput').value = '';
+            }
+            updateLogoButtonsUI();
+            scheduleDraftSave();
+            updateUrlLengthIndicator();
+        }
+
+        function updateLogoButtonsUI() {
+            document.querySelectorAll('.logo-btn').forEach(btn => {
+                const active = btn.getAttribute('data-logo-btn') === currentLogoType;
+                btn.classList.toggle('border-amber-300', active);
+                btn.classList.toggle('bg-white/15', active);
+                btn.classList.toggle('border-white/15', !active);
+                btn.classList.toggle('bg-white/5', !active);
+            });
+        }
+
+        function handleCustomLogoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Harap pilih file gambar (JPG, PNG, WebP, dll).');
+                return;
+            }
+
+            const reader = new FileReader();
+            const img = new Image();
+
+            img.onload = () => {
+                try {
+                    const maxDim = 140;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxDim) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        }
+                    } else if (height > maxDim) {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, width);
+                    canvas.height = Math.max(1, height);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    currentCustomLogo = dataUrl;
+                    currentLogoType = 'custom';
+
+                    document.getElementById('customLogoPreviewImg').src = dataUrl;
+                    document.getElementById('customLogoPreviewWrap').classList.remove('hidden');
+                    document.getElementById('removeCustomLogoBtn').classList.remove('hidden');
+                    updateLogoButtonsUI();
+                    scheduleDraftSave();
+                    updateUrlLengthIndicator();
+                    showToast('Gambar berhasil dimuat & dikompresi!');
+                } catch (err) {
+                    showToast('Gagal memproses gambar.');
+                }
+            };
+
+            img.onerror = () => {
+                showToast('Tidak dapat membaca file gambar.');
+            };
+
+            reader.onload = (e) => {
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeCustomLogo() {
+            currentCustomLogo = '';
+            document.getElementById('customLogoInput').value = '';
+            document.getElementById('customLogoPreviewWrap').classList.add('hidden');
+            document.getElementById('removeCustomLogoBtn').classList.add('hidden');
+            selectLogoPreset('panda');
+        }
+
+        function renderMessageLogo(data) {
+            const container = document.getElementById('messageLogoContainer');
+            const presetMap = {
+                panda: '🐼',
+                flower: '💐',
+                heart: '💖',
+                star: '🌟',
+                apple: '🍎',
+                grad: '🎓'
+            };
+
+            if (data.logoType === 'none') {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            if (data.logoType === 'custom' && data.customLogo) {
+                container.innerHTML = `
+                    <img src="${data.customLogo}" alt="Logo Kustom"
+                        class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-amber-300/70 shadow-lg bg-white/10">
+                `;
+            } else {
+                const emoji = presetMap[data.logoType] || '🐼';
+                container.innerHTML = `
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-4xl sm:text-5xl shadow-inner select-none">
+                        ${emoji}
+                    </div>
+                `;
+            }
+        }
+
+        // ==================== DATA FORM & ENCODING URL (?data=...) ====================
+        function getFormData() {
+            const musicEl = document.getElementById('musicToggle');
+            return {
+                theme: currentTheme,
+                fontStyle: currentFontStyle,
+                logoType: currentLogoType,
+                customLogo: currentLogoType === 'custom' ? currentCustomLogo : '',
+                musicEnabled: musicEl ? musicEl.checked : true,
+                envLabel: document.getElementById('envLabel').value.trim() || DEFAULT_DATA.envLabel,
+                eventDate: document.getElementById('eventDate').value.trim() || DEFAULT_DATA.eventDate,
+                envText: document.getElementById('envText').value.trim() || DEFAULT_DATA.envText,
+                envSender: document.getElementById('envSender').value.trim() || DEFAULT_DATA.envSender,
+                openingTitle: document.getElementById('openingTitle').value.trim() || DEFAULT_DATA.openingTitle,
+                openingSubtitle: document.getElementById('openingSubtitle').value.trim() || DEFAULT_DATA.openingSubtitle,
+                messageHeading: document.getElementById('messageHeading').value.trim() || DEFAULT_DATA.messageHeading,
+                messageBody: document.getElementById('messageBody').value.trim() || DEFAULT_DATA.messageBody,
+                closingMain: document.getElementById('closingMain').value.trim() || DEFAULT_DATA.closingMain,
+                closingSub: document.getElementById('closingSub').value.trim() || DEFAULT_DATA.closingSub,
+                waNumber: document.getElementById('waNumber').value.trim().replace(/[^0-9]/g, '')
+            };
+        }
+
+        function fillFormData(data) {
+            const d = { ...DEFAULT_DATA, ...(data || {}) };
+            selectTheme(THEMES.some(t => t.id === d.theme) ? d.theme : 'purple');
+            selectFontStyle(['modern', 'serif', 'handwriting'].includes(d.fontStyle) ? d.fontStyle : 'modern');
+
+            if (d.logoType === 'custom' && d.customLogo) {
+                currentCustomLogo = d.customLogo;
+                currentLogoType = 'custom';
+                document.getElementById('customLogoPreviewImg').src = d.customLogo;
+                document.getElementById('customLogoPreviewWrap').classList.remove('hidden');
+                document.getElementById('removeCustomLogoBtn').classList.remove('hidden');
+                updateLogoButtonsUI();
+            } else {
+                const validPresets = ['panda', 'flower', 'heart', 'star', 'apple', 'grad', 'none'];
+                selectLogoPreset(validPresets.includes(d.logoType) ? d.logoType : 'panda');
+            }
+
+            const musicEl = document.getElementById('musicToggle');
+            if (musicEl) musicEl.checked = Boolean(d.musicEnabled);
+
+            document.getElementById('envLabel').value = d.envLabel;
+            document.getElementById('eventDate').value = d.eventDate;
+            document.getElementById('envText').value = d.envText;
+            document.getElementById('envSender').value = d.envSender;
+            document.getElementById('openingTitle').value = d.openingTitle;
+            document.getElementById('openingSubtitle').value = d.openingSubtitle;
+            document.getElementById('messageHeading').value = d.messageHeading;
+            document.getElementById('messageBody').value = d.messageBody;
+            document.getElementById('closingMain').value = d.closingMain;
+            document.getElementById('closingSub').value = d.closingSub;
+            document.getElementById('waNumber').value = d.waNumber || '';
+
+            updateCharCount();
+            updateUrlLengthIndicator();
+        }
+
+        function encodeCardData(obj) {
+            const jsonStr = JSON.stringify(obj);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let binary = '';
+            const chunkSize = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeCardData(encodedStr) {
+            if (!encodedStr) return null;
+            let base64 = encodedStr.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4) {
+                base64 += '=';
+            }
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            const jsonStr = new TextDecoder().decode(bytes);
+            return JSON.parse(jsonStr);
+        }
+
+        function buildShareUrl(dataObj) {
+            const encoded = encodeCardData(dataObj);
+            const baseUrl = window.location.origin && window.location.origin !== 'null'
+                ? `${window.location.origin}${window.location.pathname}`
+                : window.location.href.split('?')[0];
+            return `${baseUrl}?data=${encoded}`;
+        }
+
+        function updateUrlLengthIndicator() {
+            const countEl = document.getElementById('urlCharCount');
+            const badgeEl = document.getElementById('urlStatusBadge');
+            const warnEl = document.getElementById('urlLengthWarning');
+            const boxEl = document.getElementById('urlLengthBox');
+            if (!countEl || !badgeEl || !warnEl || !boxEl) return;
+
+            try {
+                const url = buildShareUrl(getFormData());
+                const len = url.length;
+                countEl.textContent = len.toLocaleString('id-ID');
+
+                if (len <= 2000) {
+                    badgeEl.textContent = 'Ukuran Aman';
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+                    warnEl.textContent = 'Tautan ringkas dan aman dibagikan ke WhatsApp maupun aplikasi chat lainnya.';
+                    boxEl.classList.remove('border-amber-400/50', 'border-rose-400/50');
+                    boxEl.classList.add('border-white/15');
+                } else if (len <= 4500) {
+                    badgeEl.textContent = 'Cukup Panjang';
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30';
+                    warnEl.textContent = 'Tautan mulai panjang (biasanya karena pesan panjang atau gambar unggahan). Sebaiknya ringkas teks bila diperlukan.';
+                    boxEl.classList.remove('border-rose-400/50');
+                    boxEl.classList.add('border-amber-400/50');
+                } else {
+                    badgeEl.textContent = 'Risiko Terpotong';
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/20 text-rose-200 border border-rose-400/30';
+                    warnEl.textContent = 'Peringatan: Tautan sangat panjang dan berisiko terpotong atau gagal dibuka di beberapa aplikasi chat. Kurangi panjang pesan atau hapus gambar unggahan.';
+                    boxEl.classList.remove('border-amber-400/50');
+                    boxEl.classList.add('border-rose-400/50');
+                }
+            } catch (e) {
+                countEl.textContent = '-';
+            }
+        }
+
+        // ==================== PENYIMPANAN DRAF OTOMATIS (LOCALSTORAGE) ====================
+        function setDraftBadge(text, isSaved = true) {
+            const badge = document.getElementById('draftStatusBadge');
+            if (!badge) return;
+            badge.className = isSaved
+                ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200'
+                : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200';
+            badge.innerHTML = `<i data-lucide="${isSaved ? 'check-circle-2' : 'loader-2'}" class="w-3.5 h-3.5 ${isSaved ? '' : 'animate-spin'}"></i><span>${text}</span>`;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function saveDraftNow() {
+            try {
+                const payload = {
+                    theme: currentTheme,
+                    fontStyle: currentFontStyle,
+                    logoType: currentLogoType,
+                    customLogo: currentLogoType === 'custom' ? currentCustomLogo : '',
+                    musicEnabled: document.getElementById('musicToggle')?.checked ?? true,
+                    envLabel: document.getElementById('envLabel').value,
+                    eventDate: document.getElementById('eventDate').value,
+                    envText: document.getElementById('envText').value,
+                    envSender: document.getElementById('envSender').value,
+                    openingTitle: document.getElementById('openingTitle').value,
+                    openingSubtitle: document.getElementById('openingSubtitle').value,
+                    messageHeading: document.getElementById('messageHeading').value,
+                    messageBody: document.getElementById('messageBody').value,
+                    closingMain: document.getElementById('closingMain').value,
+                    closingSub: document.getElementById('closingSub').value,
+                    waNumber: document.getElementById('waNumber').value
+                };
+                localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+                setDraftBadge('Draf tersimpan otomatis', true);
+            } catch (e) {
+                // Abaikan jika penyimpanan lokal penuh atau diblokir
+            }
+        }
+
+        function scheduleDraftSave() {
+            setDraftBadge('Menyimpan draf...', false);
+            clearTimeout(draftSaveTimeout);
+            draftSaveTimeout = setTimeout(() => {
+                saveDraftNow();
+            }, 250);
+        }
+
+        function loadDraftFromStorage() {
+            try {
+                const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function resetDraftToDefault() {
+            try {
+                localStorage.removeItem(DRAFT_STORAGE_KEY);
+            } catch (e) {}
+            fillFormData(DEFAULT_DATA);
+            setDraftBadge('Draf direset ke awal', true);
+            showToast('Draf dikembalikan ke setelan awal');
+        }
+
+        // ==================== BERBAGI TAUTAN & WHATSAPP ====================
+        function copyToClipboardFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Tautan kartu berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin tautan.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyShareLink() {
+            saveDraftNow();
+            const url = buildShareUrl(getFormData());
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url)
+                    .then(() => showToast('Tautan kartu berhasil disalin!'))
+                    .catch(() => copyToClipboardFallback(url));
+            } else {
+                copyToClipboardFallback(url);
+            }
+        }
+
+        function shareToWhatsApp() {
+            saveDraftNow();
+            const data = getFormData();
+            const shareUrl = buildShareUrl(data);
+            const text = `Hai! Ada kartu ucapan spesial "${data.openingTitle}" untukmu. Buka di sini ya:\n${shareUrl}`;
+            const waUrl = data.waNumber
+                ? `https://wa.me/${data.waNumber}?text=${encodeURIComponent(text)}`
+                : `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function selectQuickReaction(reactionText) {
+            selectedQuickReaction = reactionText;
+            document.querySelectorAll('.reaction-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-reaction') === reactionText;
+                btn.classList.toggle('bg-amber-300/20', isSelected && reactionText !== '');
+                btn.classList.toggle('border-amber-300/50', isSelected && reactionText !== '');
+                btn.classList.toggle('text-amber-200', isSelected && reactionText !== '');
+                btn.classList.toggle('font-medium', isSelected);
+
+                if (!isSelected) {
+                    btn.classList.remove('bg-amber-300/20', 'border-amber-300/50', 'text-amber-200', 'font-medium');
+                }
+            });
+        }
+
+        function replyViaWhatsApp() {
+            const baseReply = `Halo! Aku sudah membuka kartu ucapan "${activeCardData.openingTitle}". Terima kasih banyak ya!`;
+            const message = selectedQuickReaction
+                ? `${selectedQuickReaction} ${baseReply}`
+                : baseReply;
+            const waUrl = activeCardData.waNumber
+                ? `https://wa.me/${activeCardData.waNumber}?text=${encodeURIComponent(message)}`
+                : `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==================== ALUR MODE EDITOR & MODE PENERIMA ====================
+        function startPreview() {
+            saveDraftNow();
+            isPreviewMode = true;
+            openReceiverView(getFormData(), true);
+        }
+
+        function exitPreviewToEditor() {
+            isPreviewMode = false;
+            stopCardEffects();
+            bgAudio.stop();
+            document.getElementById('receiverView').classList.add('hidden');
+            document.getElementById('editorView').classList.remove('hidden');
+            applyTheme(currentTheme);
+            updateUrlLengthIndicator();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToCleanEditor(event) {
+            if (event) event.preventDefault();
+            const cleanUrl = window.location.origin && window.location.origin !== 'null'
+                ? `${window.location.origin}${window.location.pathname}`
+                : window.location.href.split('?')[0];
+            window.history.replaceState({}, '', cleanUrl);
+            isPreviewMode = false;
+            stopCardEffects();
+            bgAudio.stop();
+            document.getElementById('receiverView').classList.add('hidden');
+            document.getElementById('editorView').classList.remove('hidden');
+            updateUrlLengthIndicator();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openReceiverView(data, showBackButton) {
+            activeCardData = { ...DEFAULT_DATA, ...data };
+            currentTheme = activeCardData.theme;
+            currentFontStyle = activeCardData.fontStyle || 'modern';
+
+            applyTheme(currentTheme);
+            applyCardFontStyle(currentFontStyle);
+            stopCardEffects();
+            bgAudio.stop();
+
+            // Isi konten amplop & kartu
+            document.getElementById('displayEnvLabel').textContent = activeCardData.envLabel;
+            document.getElementById('displayEnvText').textContent = activeCardData.envText;
+            document.getElementById('displayEnvSender').textContent = activeCardData.envSender;
+            document.getElementById('displayEventDate').textContent = activeCardData.eventDate;
+            document.getElementById('displayOpeningTitle').textContent = activeCardData.openingTitle;
+            document.getElementById('displayOpeningSubtitle').textContent = activeCardData.openingSubtitle;
+            document.getElementById('displayMessageHeading').textContent = activeCardData.messageHeading;
+            document.getElementById('displayClosingMain').textContent = activeCardData.closingMain;
+            document.getElementById('displayClosingSub').textContent = activeCardData.closingSub;
+
+            renderMessageLogo(activeCardData);
+
+            // Atur tombol kembali ke editor jika dalam mode pratinjau
+            const backBtn = document.getElementById('backToEditorBtn');
+            if (showBackButton) {
+                backBtn.classList.remove('hidden');
+            } else {
+                backBtn.classList.add('hidden');
+            }
+
+            // Reset tahap ke amplop tertutup
+            document.getElementById('editorView').classList.add('hidden');
+            document.getElementById('receiverView').classList.remove('hidden');
+
+            const envStage = document.getElementById('envelopeStage');
+            const cardStage = document.getElementById('cardStage');
+            const openingCard = document.getElementById('openingCard');
+            const messageCard = document.getElementById('messageCard');
+            const envWrapper = document.getElementById('envelopeWrapper');
+
+            envWrapper.classList.remove('envelope-open');
+            envStage.classList.remove('hidden', 'opacity-0', 'scale-95');
+            cardStage.classList.add('hidden');
+            openingCard.classList.add('hidden');
+            messageCard.classList.add('hidden');
+
+            updateAudioButtonUI();
+            if (window.lucide) lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openEnvelope() {
+            const envWrapper = document.getElementById('envelopeWrapper');
+            if (envWrapper.classList.contains('envelope-open')) return;
+
+            envWrapper.classList.add('envelope-open');
+
+            // Mulai musik latar lembut jika diaktifkan
+            if (activeCardData.musicEnabled && !bgAudio.isMuted) {
+                bgAudio.start();
+            }
+
+            setTimeout(() => {
+                const envStage = document.getElementById('envelopeStage');
+                const cardStage = document.getElementById('cardStage');
+                const openingCard = document.getElementById('openingCard');
+
+                envStage.classList.add('hidden');
+                cardStage.classList.remove('hidden');
+                openingCard.classList.remove('hidden');
+                document.getElementById('messageCard').classList.add('hidden');
+
+                launchConfetti(48);
+                if (window.lucide) lucide.createIcons();
+            }, 620);
+        }
+
+        function goToMessageStage() {
+            document.getElementById('openingCard').classList.add('hidden');
+            const messageCard = document.getElementById('messageCard');
+            messageCard.classList.remove('hidden');
+
+            startHeartRain();
+            startTypewriter(activeCardData.messageBody);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function replayCard() {
+            stopCardEffects();
+            const messageCard = document.getElementById('messageCard');
+            const openingCard = document.getElementById('openingCard');
+            messageCard.classList.add('hidden');
+            openingCard.classList.remove('hidden');
+            launchConfetti(32);
+        }
+
+        // ==================== EFEK MENGETIK OTOMATIS, KECEPATAN & TAMPILKAN SEMUA ====================
+        function setTypingSpeed(speedKey) {
+            if (!SPEED_INTERVALS[speedKey]) return;
+            currentTypingSpeed = speedKey;
+
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                const active = btn.getAttribute('data-speed-btn') === speedKey;
+                btn.classList.toggle('bg-amber-300/25', active);
+                btn.classList.toggle('border', active);
+                btn.classList.toggle('border-amber-300/50', active);
+                btn.classList.toggle('text-amber-200', active);
+                btn.classList.toggle('font-medium', active);
+                btn.classList.toggle('bg-white/10', !active);
+                btn.classList.toggle('text-white/75', !active);
+            });
+
+            // Jika sedang mengetik, perbarui interval secara langsung
+            if (typingTimer) {
+                clearInterval(typingTimer);
+                runTypewriterLoop();
+            }
+        }
+
+        let typewriterState = {
+            fullText: '',
+            index: 0
+        };
+
+        function startTypewriter(text) {
+            clearInterval(typingTimer);
+            typingTimer = null;
+
+            const typedEl = document.getElementById('typedText');
+            const cursorEl = document.getElementById('typingCursor');
+            const footerEl = document.getElementById('messageFooter');
+            const skipBtn = document.getElementById('skipTypingBtn');
+
+            typedEl.textContent = '';
+            cursorEl.classList.remove('hidden');
+            footerEl.classList.remove('opacity-100', 'translate-y-0');
+            footerEl.classList.add('opacity-0', 'translate-y-2');
+            if (skipBtn) skipBtn.classList.remove('hidden');
+
+            typewriterState.fullText = text || '';
+            typewriterState.index = 0;
+
+            runTypewriterLoop();
+        }
+
+        function runTypewriterLoop() {
+            const typedEl = document.getElementById('typedText');
+            const scrollBox = document.getElementById('messageScrollBox');
+            const delay = SPEED_INTERVALS[currentTypingSpeed] || SPEED_INTERVALS.normal;
+
+            typingTimer = setInterval(() => {
+                if (typewriterState.index < typewriterState.fullText.length) {
+                    typedEl.textContent += typewriterState.fullText.charAt(typewriterState.index);
+                    typewriterState.index++;
+
+                    // Auto-scroll lembut mengikuti teks yang diketik
+                    if (scrollBox) {
+                        scrollBox.scrollTop = scrollBox.scrollHeight;
+                    }
+                } else {
+                    finishTypewriter();
+                }
+            }, delay);
+        }
+
+        function skipTypingAnimation() {
+            const typedEl = document.getElementById('typedText');
+            if (typedEl) {
+                typedEl.textContent = typewriterState.fullText;
+            }
+            typewriterState.index = typewriterState.fullText.length;
+            finishTypewriter();
+        }
+
+        function finishTypewriter() {
+            clearInterval(typingTimer);
+            typingTimer = null;
+
+            const cursorEl = document.getElementById('typingCursor');
+            const footerEl = document.getElementById('messageFooter');
+            const skipBtn = document.getElementById('skipTypingBtn');
+            const scrollBox = document.getElementById('messageScrollBox');
+
+            if (cursorEl) cursorEl.classList.add('hidden');
+            if (skipBtn) skipBtn.classList.add('hidden');
+
+            if (footerEl) {
+                footerEl.classList.remove('opacity-0', 'translate-y-2');
+                footerEl.classList.add('opacity-100', 'translate-y-0');
+            }
+
+            if (scrollBox) {
+                scrollBox.scrollTop = scrollBox.scrollHeight;
+            }
+        }
+
+        // ==================== KONFETI & ANIMASI HATI MELAYANG ====================
+        function launchConfetti(count = 45) {
+            const themeObj = getActiveThemeObj();
+            const colors = themeObj.confetti;
+
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                const size = 6 + Math.random() * 7;
+                const left = Math.random() * 100;
+                const duration = 2.4 + Math.random() * 2.2;
+                const delay = Math.random() * 0.65;
+                const drift = (Math.random() - 0.5) * 140;
+
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size * (Math.random() > 0.5 ? 1.4 : 0.8)}px`;
+                piece.style.left = `${left}vw`;
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.animationDuration = `${duration}s`;
+                piece.style.animationDelay = `${delay}s`;
+                piece.style.setProperty('--drift', `${drift}px`);
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => {
+                    piece.remove();
+                }, (duration + delay + 0.3) * 1000);
+            }
+        }
+
+        function startHeartRain() {
+            stopHeartRain();
+            const spawnHeart = () => {
+                const themeObj = getActiveThemeObj();
+                const hearts = themeObj.hearts;
+                const el = document.createElement('div');
+                el.className = 'floating-heart';
+                el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+                const left = 5 + Math.random() * 90;
+                const dur = 5.2 + Math.random() * 3.5;
+                const sway = (Math.random() - 0.5) * 70;
+                const fontSize = 15 + Math.random() * 12;
+
+                el.style.left = `${left}vw`;
+                el.style.fontSize = `${fontSize}px`;
+                el.style.setProperty('--dur', `${dur}s`);
+                el.style.setProperty('--sway', `${sway}px`);
+
+                document.body.appendChild(el);
+
+                setTimeout(() => {
+                    el.remove();
+                }, dur * 1000 + 200);
+            };
+
+            spawnHeart();
+            heartInterval = setInterval(spawnHeart, 950);
+        }
+
+        function stopHeartRain() {
+            if (heartInterval) {
+                clearInterval(heartInterval);
+                heartInterval = null;
+            }
+        }
+
+        function stopCardEffects() {
+            clearInterval(typingTimer);
+            typingTimer = null;
+            stopHeartRain();
+            document.querySelectorAll('.confetti-piece, .floating-heart').forEach(el => el.remove());
+        }
+
+        // ==================== INISIALISASI HALAMAN ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderThemeGrid();
+            if (window.lucide) lucide.createIcons();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const encodedData = urlParams.get('data');
+
+            if (encodedData) {
+                try {
+                    const parsed = decodeCardData(encodedData);
+                    if (parsed && typeof parsed === 'object') {
+                        isPreviewMode = false;
+                        openReceiverView(parsed, false);
+                        return;
+                    }
+                } catch (err) {
+                    showToast('Tautan kartu tidak valid, menampilkan editor.');
+                }
+            }
+
+            const savedDraft = loadDraftFromStorage();
+            fillFormData(savedDraft || DEFAULT_DATA);
+            updateUrlLengthIndicator();
+        });
+    </script>
+</body>
+</html>
